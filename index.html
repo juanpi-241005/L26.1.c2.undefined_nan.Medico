@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Médico: Gestión de Atencion Médica</title>
+</head>
+<body>
+    <section id="body">
+        <h2>Gestión de Atencion Médica</h2>
+        <button id="body_btNuevoPaciente">Nuevo Paciente</button>
+        <hr>
+        <div>
+            Total de Paciente Registrados: <span id="body_lblTotalPacientes">0</span>
+        </div>
+        <div>
+            Total de Ingresos Sin Descuento: <span id="body_lblTotalIngresosSinDesc">0</span>
+        </div>
+        <div>
+            Total de Ingresos Con Descuento: <span id="body_lblTotalIngresosConDescuento">0</span>
+        </div>
+        <div>
+            Total de Descuentos: <span id="body_lblTotalDescuentos">0</span>
+        </div>
+        <div>
+            Porcentaje de Procedimientos: <span id="body_lblPorcProcedimiento">0</span>%
+        </div>
+        <div>
+            Porcentaje de Consultas: <span id="body_lblPorcConsulta">0</span>%
+        </div>
+        <div>
+            Porcentaje de Controles: <span id="body_lblPorcControl">0</span>%
+        </div>
+        <div>
+            Porcentaje de Pacientes con Descuento: <span id="body_lblPorcConDescuento">0</span>%
+        </div>
+        <div>
+            Porcentaje de Pacientes sin Descuento: <span id="body_lblPorcSinDescuento">0</span>%
+        </div>
+    </section>
+
+    <section id="paciente" hidden style="margin-top: 20px; border: 1px solid #ccc; padding: 15px; width: 300px;">
+        <h5 id="paciente_lbl">Procesar Pacientes</h5>
+        <div>
+            <label>Nombre:
+                <input type="text" id="paciente_inNombre" placeholder="Nombre del Paciente">
+            </label>
+        </div>
+        <br>
+        <div>
+            <label>Apellido:
+                <input type="text" id="paciente_inApellido" placeholder="Apellido del Paciente">
+            </label>
+        </div>
+        <br>
+        <div>
+            <label>Cedula:
+                <input type="number" id="paciente_inCedula" placeholder="ej: 12345678">
+            </label>
+        </div>
+        <br>
+        <div>
+            <label>Sexo:
+                <input type="text" id="paciente_inSexo" placeholder="M o F">
+            </label>
+        </div>
+        <br>
+        <div>
+            <label>Fecha de Nacimiento:
+                <input type="date" id="paciente_inNacimiento" placeholder="ej: 2005/10/24">
+            </label>
+        </div>
+        <br>
+        <div>
+            <label>Tipo de Atención:
+                <select id="paciente_inAtencion">
+                    <option value="PROCEDIMIENTO">Procedimiento</option>
+                    <option value="CONSULTA">Consulta</option>
+                    <option value="CONTROL">Control</option>
+                </select>
+            </label>
+        </div>
+        <br>
+        <button id="paciente_btAceptar">Aceptar</button>
+        <button id="paciente_btCancelar">Cancelar</button>
+    </section>
+
+    <script type="module">
+        import Cl_cMedico from "./dist/controllers/Cl_cMedico.js";
+        import Cl_cPaciente from "./dist/controllers/Cl_cPaciente.js";
+
+        // Importamos SOLO las vistas planas
+        import Cl_vMedicoPlain from "./dist/views/Cl_vMedicoPlain.js";
+        import Cl_vPacientePlain from "./dist/views/Cl_vPacientePlain.js";
+
+        // 1. Instanciamos las vistas
+        const vistaMedico = new Cl_vMedicoPlain();
+        const vistaPaciente = new Cl_vPacientePlain();
+
+        // 2. Inyectamos las vistas en los controladores (¡La magia ocurre aquí!)
+        const controladorPaciente = new Cl_cPaciente(vistaPaciente);
+        new Cl_cMedico(vistaMedico, controladorPaciente);
+    </script>
+</body>
+</html>
