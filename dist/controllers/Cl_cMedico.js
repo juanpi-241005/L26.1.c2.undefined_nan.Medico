@@ -16,6 +16,7 @@
    -> Fecha de nacimiento (aaaa-mm-dd)
 */
 import Cl_mMedico from "../models/Cl_mMedico.js";
+import Cl_mPaciente from "../models/Cl_mPaciente.js";
 export default class Cl_cMedico {
     mMedico = new Cl_mMedico();
     vMedico;
@@ -24,22 +25,83 @@ export default class Cl_cMedico {
         this.vMedico = vistaMedico;
         this.cPaciente = controladorPaciente;
         this.vMedico.onNuevoPaciente(() => this.nuevoPaciente());
+        //Ejecutamos la carga de datos al iniciar el programa
+        this.cargarDatosDePrueba();
+    }
+    cargarDatosDePrueba() {
+        const paciente1 = new Cl_mPaciente({
+            nombre: "Carlos",
+            apellido: "Mendez",
+            cedula: 25111222,
+            sexo: "M",
+            nacimiento: new Date("1996-05-10T00:00:00"),
+            atencion: "PROCEDIMIENTO"
+        });
+        const paciente2 = new Cl_mPaciente({
+            nombre: "Ana",
+            apellido: "Rojas",
+            cedula: 26333444,
+            sexo: "F",
+            nacimiento: new Date("1998-08-20T00:00:00"),
+            atencion: "PROCEDIMIENTO"
+        });
+        const paciente3 = new Cl_mPaciente({
+            nombre: "Lucía",
+            apellido: "Pérez",
+            cedula: 30555666,
+            sexo: "F",
+            nacimiento: new Date("2006-02-15T00:00:00"),
+            atencion: "CONSULTA"
+        });
+        const paciente4 = new Cl_mPaciente({
+            nombre: "María",
+            apellido: "Gómez",
+            cedula: 15777888,
+            sexo: "F",
+            nacimiento: new Date("1981-11-30T00:00:00"),
+            atencion: "CONSULTA"
+        });
+        const paciente5 = new Cl_mPaciente({
+            nombre: "José",
+            apellido: "Vargas",
+            cedula: 10999000,
+            sexo: "M",
+            nacimiento: new Date("1966-01-05T00:00:00"),
+            atencion: "CONTROL"
+        });
+        const paciente6 = new Cl_mPaciente({
+            nombre: "Elena",
+            apellido: "Silva",
+            cedula: 12111333,
+            sexo: "F",
+            nacimiento: new Date("1971-07-12T00:00:00"),
+            atencion: "PROCEDIMIENTO"
+        });
+        this.mMedico.procesarPaciente(paciente1);
+        this.mMedico.procesarPaciente(paciente2);
+        this.mMedico.procesarPaciente(paciente3);
+        this.mMedico.procesarPaciente(paciente4);
+        this.mMedico.procesarPaciente(paciente5);
+        this.mMedico.procesarPaciente(paciente6);
+        this.actualizarPantalla();
+    }
+    actualizarPantalla() {
+        this.vMedico.reportar({
+            totalPacientes: this.mMedico.totalPacientes(),
+            totalIngresosSinDesc: this.mMedico.totalIngresosSinDesc(),
+            totalIngresosConDescuento: this.mMedico.totalIngresosConDescuento(),
+            totalDescuentos: this.mMedico.totalDescuentos(),
+            porcProcedimiento: this.mMedico.porcProcedimiento(),
+            porcConsulta: this.mMedico.porcConsulta(),
+            porcControl: this.mMedico.porcControl(),
+            porcConDescuento: this.mMedico.porcConDescuento(),
+            porcSinDescuento: this.mMedico.porcSinDescuento(),
+        });
     }
     nuevoPaciente() {
         this.cPaciente.cargarPaciente((paciente) => {
             if (paciente !== null) {
-                this.mMedico.procesarPaciente(paciente);
-                this.vMedico.reportar({
-                    totalPacientes: this.mMedico.totalPacientes(),
-                    totalIngresosSinDesc: this.mMedico.totalIngresosSinDesc(),
-                    totalIngresosConDescuento: this.mMedico.totalIngresosConDescuento(),
-                    totalDescuentos: this.mMedico.totalDescuentos(),
-                    porcProcedimiento: this.mMedico.porcProcedimiento(),
-                    porcConsulta: this.mMedico.porcConsulta(),
-                    porcControl: this.mMedico.porcControl(),
-                    porcConDescuento: this.mMedico.porcConDescuento(),
-                    porcSinDescuento: this.mMedico.porcSinDescuento(),
-                });
+                this.actualizarPantalla();
             }
         });
     }
